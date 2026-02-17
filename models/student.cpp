@@ -1,26 +1,20 @@
 #include "student.h"
 
 Student::Student(const string lastName, const string firstName, const string middleName, const string universityName, const string group, const vector<string> disciplines) :
-Person(lastName, firstName, middleName, universityName) {
-    this->group = group;
-    this->disciplines = disciplines;
-}
+Person(lastName, firstName, middleName, universityName),
+group(group), disciplines(disciplines) {}
 
 Student::Student(const string lastName, const string firstName, const string universityName, const string group, const vector<string> disciplines) :
-Person(lastName, firstName, universityName) {
-    this->group = group;
-    this->disciplines = disciplines;
-}
+Person(lastName, firstName, universityName), 
+group(group), disciplines(disciplines) {}
 
 Student::Student(const string lastName, const string firstName, const string middleName, const string universityName, const string group) :
-Person(lastName, firstName, middleName, universityName) {
-    this->group = group;
-}
+Person(lastName, firstName, middleName, universityName), 
+group(group) {}
 
 Student::Student(const string lastName, const string firstName, const string universityName, const string group) :
-Person(lastName, firstName, universityName) {
-    this->group = group;
-}
+Person(lastName, firstName, universityName),
+group(group) {}
 
 string Student::getGroup() const {
     return this->group;
