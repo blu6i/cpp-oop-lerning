@@ -19,8 +19,8 @@ class ShareInfo {
         void addStudent(Person* student);
         void removeStudent(Person* student);
         
-        string getTeacherInfo() const;
-        string getStudentsInfo() const;
+        const string getTeacherInfo() const;
+        const string getStudentsInfo() const;
         
         virtual ~ShareInfo() = default;
 };

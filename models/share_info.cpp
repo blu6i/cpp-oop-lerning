@@ -1,4 +1,6 @@
 #include "share_info.h"
+#include "student.h"
+#include "teacher.h"
 
 ShareInfo::ShareInfo(Person* teacher) {
     this->teacher = teacher;
@@ -13,9 +15,21 @@ const vector<Person*>& ShareInfo::getStudents() const {
 }
 
 void ShareInfo::addStudent(Person* student) {
+    // Проверка, что объект - студент
+    Student* st_ptr_1 = dynamic_cast<Student*>(student);
+    if (!st_ptr_1) {
+        return;
+    }
     // Проверка на дубликат
     for (auto* iter : this->students) {
         if (iter == student) {
+            return;
+        }
+    }
+    // Проверка, на одинаковые группы
+    if (!this->students.empty()) {
+        Student* st_ptr_2 = dynamic_cast<Student*>(students[0]);
+        if (!(st_ptr_1->getGroup() == st_ptr_2->getGroup())) {
             return;
         }
     }
@@ -32,18 +46,19 @@ void ShareInfo::removeStudent(Person* student) {
     }
 }
 
-string ShareInfo::getTeacherInfo() const {
+const string ShareInfo::getTeacherInfo() const {
     return this->teacher->getInfo();
 }
 
-string ShareInfo::getStudentsInfo() const {
+const string ShareInfo::getStudentsInfo() const {
     string info = "";
     if (this->students.empty()) {
         info += "Список студентов пуст.\n";
-    } else {
+    } 
+    else {
         info += "Количество студентов: " + to_string(this->students.size()) + "\n\n";
         for (size_t i = 0; i < this->students.size(); ++i) {
-            info += "--- Студент " + to_string(i + 1) + " ---\n";
+            info += "- Студент " + to_string(i + 1) + " -\n";
             info += this->students[i]->getInfo();
             info += "\n";
         }
