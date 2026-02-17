@@ -1,26 +1,20 @@
 #include "teacher.h"
 
 Teacher::Teacher(const string lastName, const string firstName, const string middleName, const string universityName, const string departament, const vector<string> subjects) :
-Person(lastName, firstName, middleName, universityName) {
-    this->departament = departament;
-    this->subjects = subjects;
-}
+Person(lastName, firstName, middleName, universityName),
+departament(departament), subjects(subjects) {}
 
 Teacher::Teacher(const string lastName, const string firstName, const string universityName, const string departament, const vector<string> subjects) :
-Person(lastName, firstName, universityName) {
-    this->departament = departament;
-    this->subjects = subjects;
-}
+Person(lastName, firstName, universityName),
+departament(departament), subjects(subjects) {}
 
 Teacher::Teacher(const string lastName, const string firstName, const string middleName, const string universityName, const string departament) :
-Person(lastName, firstName, middleName, universityName) {
-    this->departament = departament;
-}
+Person(lastName, firstName, middleName, universityName),
+departament(departament) {}
 
 Teacher::Teacher(const string lastName, const string firstName, const string universityName, const string departament) :
-Person(lastName, firstName, universityName) {
-    this->departament = departament;
-}
+Person(lastName, firstName, universityName),
+departament(departament) {}
 
 string Teacher::getDepartament() const {
     return this->departament;
