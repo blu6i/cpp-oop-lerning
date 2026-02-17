@@ -1,17 +1,11 @@
 #include "person.h"
 using namespace std;
 
-Person::Person(const string lastName, const string firstName, const string middleName, const string universityName) {
-    this->lastName = lastName;
-    this->firstName = firstName;
-    this->middleName = middleName;
-    this->universityName = universityName;
-}
-Person::Person(const string lastName, const string firstName, const string universityName) {
-    this->lastName = lastName;
-    this->firstName = firstName;
-    this->universityName = universityName;
-}
+Person::Person(const string lastName, const string firstName, const string middleName, const string universityName) :
+lastName(lastName), firstName(firstName), middleName(middleName), universityName(universityName) {}
+
+Person::Person(const string lastName, const string firstName, const string universityName) :
+lastName(lastName), firstName(firstName), universityName(universityName) {}
 
 string Person::getFullname() const {
     return this->lastName + " " + this->firstName + " " + this->middleName;
