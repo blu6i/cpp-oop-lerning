@@ -20,7 +20,7 @@ string Student::getGroup() const {
     return this->group;
 }
 
-string Student::getDesciplines() const {
+string Student::getDiciplinesString() const {
     string disciplines = "";
     for (auto iter(this->disciplines.cbegin()); iter != this->disciplines.cend(); ++iter) {
         disciplines += "- "+ *iter + "\n";
@@ -28,11 +28,15 @@ string Student::getDesciplines() const {
     return disciplines;
 }
 
+vector<String> Student::getDiciplinesVector() const {
+    return this->disciplines;
+}
+
 string Student::getInfo() const {
     string info = Person::getInfo();
     info += "Группа " + this->getGroup() + "\n";
     if (!this->disciplines.empty()) {
-        info += "Дисциплины:\n" + this->getDesciplines();
+        info += "Дисциплины:\n" + this->getDeiciplinesString();
     }
     return info;
 }

@@ -6,6 +6,11 @@ ShareInfo::ShareInfo(Person* teacher) {
     this->teacher = teacher;
 }
 
+ShareInfo::ShareInfo(Person* teacher, vector<Person*> students) {
+    this->teacher = teacher;
+    this->students = students;
+}
+
 Person* ShareInfo::getTeacher() const {
     return this->teacher;
 }

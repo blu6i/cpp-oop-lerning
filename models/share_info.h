@@ -11,7 +11,8 @@ class ShareInfo {
         vector<Person*> students;
     
     public:
-        ShareInfo(Person* teacher);
+        ShareInfo(const Person* teacher);
+        ShareInfo(const Person* teacher, const vector<Person*> students);
         
         Person* getTeacher() const;
         const vector<Person*>& getStudents() const;
