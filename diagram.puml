@@ -1,0 +1,79 @@
+@startuml student_teacher
+
+' ==== Классы ====
+
+class Person {
+  - lastName : string
+  - firstName : string
+  - middleName : string
+  - universityName : string
+  + Person(lastName, firstName, middleName, universityName)
+  + Person(lastName, firstName, universityName)
+  + getFullname() : string
+  + getShortname() : string
+  + getLastName() : string
+  + getFirstName() : string
+  + getMiddleName() : string
+  + getUniversityName() : string
+  + getInfo() : string
+  + getRole() : string
+  + setLastname(lastName)
+  + setFirstName(firstName)
+  + setMiddleName(middleName)
+  + setUniversityName(universityName)
+}
+
+class Teacher {
+  - departament : string
+  - subjects : vector<string>
+  + Teacher(lastName, firstName, middleName, universityName, departament, subjects)
+  + Teacher(lastName, firstName, universityName, departament, subjects)
+  + Teacher(lastName, firstName, middleName, universityName, departament)
+  + Teacher(lastName, firstName, universityName, departament)
+  + getDepartament() : string
+  + getSubjectsString() : string
+  + getSubjectsVector() : vector<string>
+  + getInfo() : string
+  + getRole() : string
+  + addSubject(subjectName)
+  + removeSubject(subjectName)
+  + setDepartament(departamentName)
+  + checkSubject(subjectName) : bool
+}
+
+class Student {
+  - group : string
+  - disciplines : vector<string>
+  + Student(lastName, firstName, middleName, universityName, group, disciplines)
+  + Student(lastName, firstName, universityName, group, disciplines)
+  + Student(lastName, firstName, middleName, universityName, group)
+  + Student(lastName, firstName, universityName, group)
+  + getGroup() : string
+  + getDiciplinesVector() : vector<String>
+  + getDiciplinesString() : String
+  + getInfo() : string
+  + getRole() : string
+  + addDescipline(disciplineName)
+  + removeDisciplines(disciplineName)
+  + setGroup(groupName)
+  + checkDescipline(desciplineName) : bool
+}
+
+class ShareInfo {
+  - teacher : Person*
+  - students : vector<Person*>
+  + ShareInfo(teacher)
+  + getTeacher() : Person*
+  + getStudents() : vector<Person*>
+  + addStudent(student)
+  + removeStudent(student)
+  + getStudentsInfo() : string
+}
+
+Person <|-- Teacher
+Person <|-- Student
+
+ShareInfo --> "1" Teacher : teacher
+ShareInfo --> "0..*" Student : students
+
+@enduml

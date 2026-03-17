@@ -14,6 +14,8 @@ class Person {
         Person(const string lastName, const string firstName, const string universityName);
 
         string getFullname() const;
+        string getShortname() const;
+
         string getLastName() const;
         string getFirstName() const;
         string getMiddleName() const;

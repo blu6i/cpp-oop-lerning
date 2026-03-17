@@ -11,6 +11,22 @@ string Person::getFullname() const {
     return this->lastName + " " + this->firstName + " " + this->middleName;
 }
 
+string Person::getShortname() const {
+    string shortName = lastName;
+    shortName += " ";
+    shortName += firstName[0];
+    shortName += ".";
+
+    if (!middleName.empty()) {
+        shortName += " ";
+        shortName += middleName[0];
+        shortName += ".";
+    }
+
+    return shortName;
+}
+
+
 string Person::getLastName() const {
     return this->lastName;
 }

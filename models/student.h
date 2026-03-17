@@ -17,7 +17,8 @@ class Student : public Person {
         Student(const string lastName, const string firstName, const string universityName, const string group);
 
         string getGroup() const;
-        string getDesciplines() const;
+        string getDisciplinesString() const;
+        vector<string> getDisciplinesVector() const;
 
         string getInfo() const override;
         string getRole() const override;
